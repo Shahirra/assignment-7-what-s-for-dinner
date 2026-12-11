@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom">
+        <div class="container">
+
+            <!-- Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h5>What's For Dinner</h5>
+                    <span>Your daily meal inspiration</span>
+                </div>
+            </a>
+
+            <!-- Navbar Actions -->
+            <div class="d-flex align-items-center gap-4">
+
+                <button class="nav-action" type="button" title="Bookmarks">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
+
+                <button class="nav-action" type="button" title="History">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+
+                <button class="nav-action" type="button" title="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+
+                <img
+                    src="./images/avatar-4.jpg"
+                    alt="Profile"
+                    class="profile-img"
+                >
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-4 py-lg-5">
+
+        <!-- Recipe Card -->
+        <div class="recipe-card">
+
+            <div class="row g-0 align-items-stretch">
+
+                <!-- Recipe Image Section -->
+                <div class="col-12 col-lg-5">
+
+                    <div class="recipe-image-container h-100">
+
+                        <img
+                            src="./images/BBQ Pulled Pork.jpg"
+                            alt="BBQ Pulled Pork"
+                            class="recipe-image"
+                            id="recipeImage"
+                        >
+
+                        <!-- Recipe Rating -->
+                        <div class="rating-badge position-absolute top-0 start-0 m-4">
+
+                            <i class="fa-solid fa-star"></i>
+
+                            <strong id="recipeRating">4.7</strong>
+
+                            <small id="reviewCount">(412 reviews)</small>
+
+                        </div>
+
+                        <!-- Recipe Statistics -->
+                        <div class="recipe-stats position-absolute bottom-0 start-0 end-0 mx-4 mb-4">
+
+                            <div class="d-flex justify-content-around">
+
+                                <div class="stat-item d-flex flex-column align-items-center gap-1">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <span>Prep Time</span>
+                                    <strong id="prepTime">15 min</strong>
+                                </div>
+
+                                <div class="stat-item d-flex flex-column align-items-center gap-1">
+                                    <i class="fa-solid fa-fire-burner"></i>
+                                    <span>Cook Time</span>
+                                    <strong id="cookTime">240 min</strong>
+                                </div>
+
+                                <div class="stat-item d-flex flex-column align-items-center gap-1">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>Servings</span>
+                                    <strong id="servings">4 people</strong>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Recipe Details Section -->
+                <div class="col-12 col-lg-7">
+
+                    <div class="recipe-details p-4 p-xl-5">
+
+                        <!-- Recipe Header -->
+                        <div class="d-flex justify-content-between align-items-start gap-3">
+
+                            <div>
+
+                                <!-- Recipe Categories -->
+                                <div class="d-flex align-items-center gap-2 mb-3">
+
+                                    <span class="difficulty-badge" id="difficulty">
+                                        Easy
+                                    </span>
+
+                                    <span class="cuisine-badge" id="cuisine">
+                                        American
+                                    </span>
+
+                                </div>
+
+                                <!-- Recipe Title -->
+                                <h1 id="recipeTitle">BBQ Pulled Pork</h1>
+
+                                <!-- Recipe Description -->
+                                <p class="recipe-description" id="recipeDescription">
+                                    Slow-cooked tender pork in smoky barbecue sauce
+                                </p>
+
+                            </div>
+
+                            <!-- Recipe Action Buttons -->
+                            <div class="d-flex align-items-center gap-2 mt-4">
+
+                                <button class="action-btn" type="button" title="Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+
+                                <button class="action-btn" type="button" title="Share">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Extended Preparation Time Alert -->
+                        <div
+                            class="extended-alert align-items-center gap-3 mt-4 mb-4"
+                            id="extendedAlert"
+                            style="display: none;"
+                        >
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <div>
+                                <strong>Extended Preparation Time</strong>
+
+                                <span>
+                                    This recipe requires more than 45 minutes in total.
+                                    Plan accordingly!
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Recipe Navigation Tabs -->
+                        <ul class="nav recipe-tabs d-flex justify-content-around" id="recipeTabs">
+
+                            <li class="nav-item">
+                                <button
+                                    class="nav-link active"
+                                    type="button"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#ingredients"
+                                >
+                                    <i class="fa-solid fa-list-check"></i>
+                                    Ingredients
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button
+                                    class="nav-link"
+                                    type="button"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#instructions"
+                                >
+                                    <i class="fa-solid fa-book-open"></i>
+                                    Instructions
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button
+                                    class="nav-link"
+                                    type="button"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#nutrition"
+                                >
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                    Nutrition
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button
+                                    class="nav-link"
+                                    type="button"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#tips"
+                                >
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                    Chef's Tips
+                                </button>
+                            </li>
+
+                        </ul>
+
+                        <!-- Recipe Tabs Content -->
+                        <div class="tab-content tab-content-area p-3 p-md-4 mt-4">
+
+                            <!-- Ingredients Tab -->
+                            <div class="tab-pane fade show active" id="ingredients">
+
+                                <ul class="ingredients-list" id="ingredientsList"></ul>
+
+                            </div>
+
+                            <!-- Instructions Tab -->
+                            <div class="tab-pane fade" id="instructions">
+
+                                <div class="tab-pane-content" id="instructionsContent"></div>
+
+                            </div>
+
+                            <!-- Nutrition Tab -->
+                            <div class="tab-pane fade" id="nutrition">
+
+                                <div class="tab-pane-content" id="nutritionContent"></div>
+
+                            </div>
+
+                            <!-- Chef's Tips Tab -->
+                            <div class="tab-pane fade" id="tips">
+
+                                <div class="tab-pane-content" id="tipsContent"></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Try Another Recipe Button -->
+                        <div class="text-center">
+
+                            <button
+                                class="btn try-recipe-btn mt-4"
+                                id="tryAnotherRecipe"
+                                type="button"
+                                onclick="tryAnotherRecipe()"
+                            >
+                                <i class="fa-solid fa-shuffle me-2"></i>
+                                Try Another Recipe
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="./js/main.js"></script>
+
+</body>
+</html>
